@@ -2,22 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Checkout - PharmaCare</title>
+<title>Checkout - CrownCars</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
     :root {
-        --primary: #0f766e;
-        --primary-light: #14b8a6;
-        --primary-dark: #0d5e56;
-        --secondary: #ccfbf1;
-        --accent: #f59e0b;
+        /* AUTOMOTIVE THEME COLORS */
+        --primary: #172554;       /* Midnight Blue */
+        --primary-light: #3b82f6; /* Electric Blue */
+        --primary-dark: #0f172a;  /* Dark Slate */
+        --secondary: #e2e8f0;     /* Silver */
+        --accent: #f59e0b;        /* Amber */
         --danger: #ef4444;
-        --bg-body: #f0fdfa;
+        --success: #10b981;       /* Emerald */
+        --bg-body: #f8fafc;       /* Light Grey */
         --bg-card: #ffffff;
-        --text-main: #1e293b;
+        --text-main: #0f172a;
         --text-muted: #64748b;
-        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
         --radius: 12px;
     }
 
@@ -55,7 +57,7 @@
         border:1px solid #f1f5f9; border-radius:10px; margin-bottom:10px;
         background:#f8fafc;
     }
-    .item-img { width:50px; height:50px; object-fit:contain; border-radius:6px; }
+    .item-img { width:60px; height:40px; object-fit:cover; border-radius:6px; } /* Landscape car image */
     .item-details { flex:1; }
     .item-name { font-weight:600; font-size:0.95rem; }
     .price-group { text-align:right; }
@@ -75,16 +77,16 @@
         width:100%; padding:12px; border-radius:8px; border:1px solid #cbd5e1; 
         background:#f8fafc; outline:none; transition:0.2s; 
     }
-    .form-group input:focus { border-color:var(--primary); background:#fff; box-shadow:0 0 0 2px rgba(15,118,110,0.1); }
+    .form-group input:focus { border-color:var(--primary); background:#fff; box-shadow:0 0 0 2px rgba(59, 130, 246, 0.1); }
     
     .card-icons-row { display:flex; gap:10px; margin-bottom:20px; color:var(--text-muted); font-size:1.5rem; text-align:center; }
     
     .pay-btn {
         width:100%; padding:15px; background:linear-gradient(90deg, var(--primary), var(--primary-light)); 
         color:#fff; border:none; border-radius:8px; font-size:1.1rem; font-weight:600; cursor:pointer;
-        box-shadow:0 4px 6px -1px rgba(15, 118, 110, 0.3); transition:0.3s;
+        box-shadow:0 4px 6px -1px rgba(23, 37, 84, 0.3); transition:0.3s;
     }
-    .pay-btn:hover { box-shadow:0 10px 15px -3px rgba(15, 118, 110, 0.4); transform:translateY(-2px); }
+    .pay-btn:hover { box-shadow:0 10px 15px -3px rgba(23, 37, 84, 0.4); transform:translateY(-2px); }
 
     /* Toast */
     #toast {
@@ -98,6 +100,7 @@
     @media(max-width:768px) {
         .checkout-wrapper { grid-template-columns: 1fr; }
         body { padding: 10px; }
+        .item-img { width:50px; height:30px; }
     }
 </style>
 </head>
@@ -105,7 +108,7 @@
 
 <nav>
     <div class="brand" onclick="window.location.href='/home'">
-        <span>💊</span> PharmaCare
+        <span>🚗</span> CrownCars
     </div>
 </nav>
 

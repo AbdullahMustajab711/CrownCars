@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Order History - PharmaCare</title>
+<title>Order History - CrownCars</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
     :root {
-        /* EXACT SAME VARIABLES AS STORE PAGE */
-        --primary: #0f766e;
-        --primary-light: #14b8a6;
-        --primary-dark: #0d5e56;
-        --secondary: #ccfbf1;
-        --accent: #f59e0b;
+        /* AUTOMOTIVE THEME COLORS */
+        --primary: #172554;       /* Midnight Blue */
+        --primary-light: #3b82f6; /* Electric Blue */
+        --primary-dark: #0f172a;  /* Dark Slate */
+        --secondary: #e2e8f0;     /* Silver */
+        --accent: #f59e0b;        /* Amber */
         --danger: #ef4444;
-        --bg-body: #f0fdfa;
+        --bg-body: #f8fafc;       /* Light Grey */
         --bg-card: #ffffff;
-        --text-main: #1e293b;
+        --text-main: #0f172a;
         --text-muted: #64748b;
         --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
         --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
@@ -44,7 +44,7 @@
         border:1px solid #e2e8f0; background:#f8fafc; outline:none; 
         transition:0.3s; color:var(--text-main);
     }
-    nav input:focus { background:#fff; border-color:var(--primary); box-shadow:0 0 0 3px rgba(20, 184, 166, 0.2); }
+    nav input:focus { background:#fff; border-color:var(--primary-light); box-shadow:0 0 0 3px rgba(59, 130, 246, 0.2); }
     
     .nav-actions { display:flex; align-items:center; gap:20px; }
     .nav-btn { cursor:pointer; font-size:20px; color:var(--text-muted); transition:0.3s; position:relative; background:none; border:none; }
@@ -71,7 +71,7 @@
 
     /* Grid Layout */
     .orders-grid { 
-        display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:25px; 
+        display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; 
     }
 
     /* Order Card (Styled like Medicine Cards) */
@@ -145,7 +145,7 @@
     }
     #sideNav.open { left: 0; }
     
-    #sideNav h2 { margin-bottom:20px; color:var(--primary); font-size:1.5rem; }
+    #sideNav h2 { margin-bottom: 20px; color: var(--primary); font-size: 1.5rem; }
     
     .user-summary {
         background: var(--bg-body);
@@ -160,31 +160,31 @@
 
     .menu-link { 
         display:flex; align-items: center; gap: 10px;
-        margin: 10px 0; padding: 12px 15px; border-radius:12px; 
+        margin: 10px 0; padding: 12px 15px; border-radius: 12px; 
         background:#f8fafc; color:var(--text-main); text-decoration:none; 
-        font-weight:500; transition:0.2s; border:1px solid transparent;
+        font-weight: 500; transition: 0.2s; border: 1px solid transparent;
     }
-    .menu-link:hover { background:var(--secondary); color:var(--primary-dark); }
-    .menu-link.active { background:var(--primary); color:white; box-shadow: 0 4px 6px rgba(15, 118, 110, 0.2); }
+    .menu-link:hover { background: var(--secondary); color: var(--primary-dark); }
+    .menu-link.active { background: var(--primary); color: white; box-shadow: 0 4px 6px rgba(23, 37, 84, 0.2); }
     .logout-link { color: var(--danger); background: #fef2f2; }
     .logout-link:hover { background: #fee2e2; }
 
-    .close-nav { position:absolute; top:20px; right:20px; font-size:24px; cursor:pointer; color:var(--text-muted); }
+    .close-nav { position: absolute; top: 20px; right: 20px; font-size: 24px; cursor: pointer; color: var(--text-muted); }
 
     /* Toast (Same as Store) */
     #toast { 
-        position:fixed; bottom:30px; right:30px; background:var(--text-main); color:#fff; 
-        padding:15px 25px; border-radius:8px; display:none; z-index:500; 
-        box-shadow:0 10px 15px -3px rgba(0,0,0,0.1); animation: fadeIn 0.3s;
+        position: fixed; bottom: 30px; right: 30px; background: var(--text-main); color: #fff; 
+        padding: 15px 25px; border-radius: 8px; display: none; z-index: 500; 
+        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); animation: fadeIn 0.3s;
     }
-    @keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Responsive */
-    @media(max-width:900px){
-        nav { flex-wrap:wrap; padding:1rem; }
-        .nav-center { order:3; width:100%; margin:10px 0 0 0; }
-        .nav-actions { gap:15px; }
-        .hamburger { display:block; margin-left:auto; }
+    @media(max-width: 900px){
+        nav { flex-wrap: wrap; padding: 1rem; }
+        .nav-center { order: 3; width: 100%; margin: 10px 0 0 0; }
+        .nav-actions { gap: 15px; }
+        .hamburger { display: block; margin-left: auto; }
         .container { padding: 15px; }
     }
 </style>
@@ -194,8 +194,8 @@
 <!-- Navbar (Identical to Store) -->
 <nav>
     <div class="brand" onclick="window.location.href='/home'">
-        <span style="font-size:28px;">💊</span>
-        <h1>PharmaCare</h1>
+        <span style="font-size:28px;">🚗</span>
+        <h1>CrownCars</h1>
     </div>
     
     <div class="nav-center">
@@ -221,7 +221,7 @@
 
     <h2>Menu</h2>
     <a href="/home" onclick="toggleSideNav()" class="menu-link">
-        <span>🏠 Shop Home</span>
+        <span>🏠 Showroom Home</span>
     </a>
     <a href="/user/receipts" onclick="toggleSideNav()" class="menu-link active">
         <span>🧾 My Orders</span>
@@ -240,7 +240,7 @@
         <span style="font-size: 32px;">🧾</span>
         <div>
             <h2>Order History</h2>
-            <p>View receipts for your past purchases.</p>
+            <p>View receipts for your past vehicle purchases.</p>
         </div>
     </div>
 
@@ -260,7 +260,7 @@
                 </div>
 
                 <div class="card-bottom">
-                    <span class="item-count">{{ o.cart|length }} Items in this order</span>
+                    <span class="item-count">{{ o.cart|length }} Vehicles in this order</span>
                     <a href="/receipt/{{ o._id }}" class="btn-view">View Receipt ➜</a>
                 </div>
             </div>
@@ -269,9 +269,9 @@
     {% else %}
         <div class="empty-state">
             <div class="empty-icon">📭</div>
-            <h2 class="empty-title">No Orders Found</h2>
-            <p class="empty-desc">Looks like you haven't placed any orders yet. Start shopping to see your history here.</p>
-            <a href="/home" class="btn-start">Start Shopping</a>
+            <h2 class="empty-title">No Order History</h2>
+            <p class="empty-desc">Looks like you haven't purchased any vehicles yet. Visit our showroom to start your journey.</p>
+            <a href="/home" class="btn-start">Visit Showroom</a>
         </div>
     {% endif %}
 </div>

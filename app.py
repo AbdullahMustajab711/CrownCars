@@ -1,24 +1,28 @@
-from flask import Flask, render_template, request, jsonify, session, redirect, url_for # pyright: ignore[reportMissingImports]
-from pymongo import MongoClient # pyright: ignore[reportMissingImports]
-from bson.objectid import ObjectId # pyright: ignore[reportMissingImports]
+from flask import Flask, render_template, request, jsonify, session, redirect, url_for
+from pymongo import MongoClient
+from bson.objectid import ObjectId
 from datetime import datetime, timedelta
-import bcrypt # pyright: ignore[reportMissingImports]
+import bcrypt
 
 app = Flask(__name__)
 app.secret_key = "my_super_secret_key_1234567890"
 
+# ----------------- FIX FOR JINJA FLOAT ERROR -----------------
+# This line is required to allow float() to be used inside HTML templates
+app.jinja_env.globals.update(float=float)
+
 # Database Connection
 client = MongoClient("mongodb://localhost:27017/")
-db = client["pharmacy_db"]
+db = client["showroom_db"]
 users = db["users"]
 admins = db["admins"]
-medicines = db["medicines"]
+cars = db["cars"]
 payments = db["payments"]
 orders = db["orders"]
 carousel = db["carousel"]
 deals = db["deals"]
 messages = db["messages"]
-brands = db["brands"] 
+brands = db["brands"]
 
 # ----------------- CREATE DEFAULT ADMIN -----------------
 if not admins.find_one({"email": "admin@example.com"}):
@@ -32,9 +36,35 @@ if not admins.find_one({"email": "admin@example.com"}):
 # ----------------- PUBLIC LANDING PAGE -----------------
 @app.route("/")
 def landing_page():
-    all_medicines = list(medicines.find())
+    # Show all cars and deals to public
+    all_cars = list(cars.find())
     all_deals = list(deals.find())
-    return render_template("landing_page.html", medicines=all_medicines, deals=all_deals)
+    return render_template("landing_page.html", cars=all_cars, deals=all_deals)
+
+# ------------------- CAR DETAIL PAGE -------------------
+@app.route("/car/<car_id>")
+def car_detail_page(car_id):
+    # Remove login check so anyone can view details (Supports "View Details" button from anywhere)
+    
+    car = cars.find_one({"_id": ObjectId(car_id)})
+    
+    if not car:
+        return "Car not found", 404
+        
+    car['_id'] = str(car['_id'])
+    
+    # Check wishlist status only if user is logged in
+    in_wishlist = False
+    if 'user' in session and session.get('wishlist'):
+        for item in session['wishlist']:
+            if item['id'] == str(car['_id']):
+                in_wishlist = True
+                break
+
+    # Get current user if logged in, else None
+    current_user = session.get('user') if 'user' in session else None
+
+    return render_template("car_detail.html", user=current_user, car=car, in_wishlist=in_wishlist)
 
 # ------------------- REGISTER -------------------
 @app.route("/register")
@@ -46,6 +76,7 @@ def register():
     data = request.json
     if users.find_one({"email": data["email"]}):
         return jsonify({"message": "Email already exists"}), 400
+    
     hashed_password = bcrypt.hashpw(data["password"].encode("utf-8"), bcrypt.gensalt())
     users.insert_one({
         "owner_name": data["owner_name"],
@@ -76,7 +107,7 @@ def login():
 
     if user:
         if bcrypt.checkpw(data["password"].encode("utf-8"), user["password"]):
-            session['user'] = {"name": user['owner_name'], "email": user['email']}
+            session['user'] = {"name": user['owner_name'], "email": user['email'], "phone": user.get('phone', '')}
             session['cart'] = []
             session['wishlist'] = []
             return jsonify({"message": f"Welcome {user['owner_name']}!", "role": "user"})
@@ -91,71 +122,68 @@ def user_home():
     if 'user' not in session:
         return redirect(url_for('login_page'))
     
-    # Fetch all medicines
-    all_medicines = list(medicines.find())
+    # Safety check for cart
+    if 'cart' not in session:
+        session['cart'] = []
+
+    all_cars = list(cars.find())
+    top_cars = list(cars.find().sort("sold", -1).limit(8))
+    for c in top_cars:
+        c['_id'] = str(c['_id'])
     
-    # Fetch Top Selling
-    top_medicines = list(medicines.find().sort("sold", -1).limit(8))
-    for m in top_medicines:
-        m['_id'] = str(m['_id'])
-    
-    # Fetch Carousel Banners
     carousel_banners = list(carousel.find())
     for b in carousel_banners:
         b['_id'] = str(b['_id'])
 
-    # Fetch Active Deals
     all_deals = list(deals.find())
     
-    # --- FETCH BRANDS ---
     all_brands = list(brands.find())
     for brand in all_brands:
         brand['_id'] = str(brand['_id'])
     
-    # --- LOGIC: Filter medicines that have deals ---
+    # Filter cars that have deals applied to them
     deal_categories = [deal['category'] for deal in all_deals]
-    medicines_with_deals = []
-    for med in all_medicines:
-        if "All" in deal_categories or med['category'] in deal_categories:
-            med['_id'] = str(med['_id'])
-            medicines_with_deals.append(med)
+    cars_with_deals = [] 
+    for car in all_cars:
+        if "All" in deal_categories or car['category'] in deal_categories:
+            car['_id'] = str(car['_id'])
+            cars_with_deals.append(car)
     
     if 'wishlist' not in session:
         session['wishlist'] = []
     
     return render_template("user_index.html", 
                          user=session['user'], 
-                         medicines=medicines_with_deals, 
-                         top_medicines=top_medicines,
+                         cars=cars_with_deals,         
+                         top_cars=top_cars,             
                          carousel_banners=carousel_banners,
                          brands=all_brands, 
                          cart=session.get('cart', []), 
                          wishlist=session.get('wishlist', []),
                          deals=all_deals)
 
-# ------------------- MEDICINES PAGE -------------------
-@app.route("/medicines")
-def medicines_page():
+# ------------------- CARS PAGE -------------------
+@app.route("/cars")
+def cars_page():
     if 'user' not in session:
         return redirect(url_for('login_page'))
     
-    all_medicines = list(medicines.find())
-    
-    # Convert IDs to string for template compatibility
-    for med in all_medicines:
-        med['_id'] = str(med['_id'])
+    all_cars = list(cars.find())
+    for car in all_cars:
+        car['_id'] = str(car['_id'])
         
-    # Get distinct categories and sort them
-    categories = sorted(list(medicines.distinct("category")))
-    
+    categories = sorted(list(cars.distinct("category")))
     all_deals = list(deals.find())
     
+    # Safety checks
+    if 'cart' not in session:
+        session['cart'] = []
     if 'wishlist' not in session:
         session['wishlist'] = []
 
-    return render_template("medicines.html", 
+    return render_template("cars.html", 
                          user=session['user'], 
-                         medicines=all_medicines, 
+                         cars=all_cars, 
                          cart=session.get('cart', []), 
                          wishlist=session.get('wishlist', []),
                          deals=all_deals,
@@ -167,16 +195,19 @@ def add_to_cart():
     if 'user' not in session:
         return jsonify({"message":"Login first"}), 401
     data = request.json
-    med = medicines.find_one({"_id": ObjectId(data["med_id"])})
-    if not med: return jsonify({"message":"Medicine not found"}), 404
-    if med["quantity"] <= 0: return jsonify({"message":"Medicine out of stock"}), 400
+    # Handle both car_id and med_id for compatibility
+    car_id = data.get("car_id") or data.get("med_id")
+    
+    car = cars.find_one({"_id": ObjectId(car_id)})
+    if not car: return jsonify({"message":"Car not found"}), 404
+    if car["quantity"] <= 0: return jsonify({"message":"Car out of stock"}), 400
 
     cart_item = {
-        "id": str(med["_id"]), 
-        "name": med["name"], 
-        "price": med["price"],
-        "category": med["category"], 
-        "image": med.get("image", "/static/images/default.png")
+        "id": str(car["_id"]), 
+        "name": car["name"], 
+        "price": car["price"],
+        "category": car["category"], 
+        "image": car.get("image", "/static/images/default.png")
     }
     session['cart'].append(cart_item)
     session.modified = True
@@ -187,8 +218,10 @@ def remove_from_cart():
     if 'user' not in session:
         return jsonify({"message":"Login first"}), 401
     data = request.json
-    cart = session.get('cart', [])
-    new_cart = [item for item in cart if item["id"] != data["med_id"]]
+    # Handle both IDs
+    item_id = data.get("car_id") or data.get("med_id")
+    
+    new_cart = [item for item in session.get('cart', []) if item["id"] != item_id]
     session['cart'] = new_cart
     session.modified = True
     return jsonify({"message":"Removed from cart", "cart": session['cart']})
@@ -199,17 +232,20 @@ def add_to_wishlist():
     if 'user' not in session:
         return jsonify({"message":"Login first"}), 401
     data = request.json
-    med = medicines.find_one({"_id": ObjectId(data["med_id"])})
-    if not med: return jsonify({"message":"Medicine not found"}), 404
+    # Handle both IDs
+    car_id = data.get("car_id") or data.get("med_id")
+    
+    car = cars.find_one({"_id": ObjectId(car_id)})
+    if not car: return jsonify({"message":"Car not found"}), 404
 
     wishlist = session.get('wishlist', [])
-    if not any(item['id'] == str(med["_id"]) for item in wishlist):
+    if not any(item['id'] == str(car["_id"]) for item in wishlist):
         wishlist_item = {
-            "id": str(med["_id"]), 
-            "name": med["name"], 
-            "price": med["price"],
-            "category": med["category"], 
-            "image": med.get("image", "/static/images/default.png")
+            "id": str(car["_id"]), 
+            "name": car["name"], 
+            "price": car["price"],
+            "category": car["category"], 
+            "image": car.get("image", "/static/images/default.png")
         }
         wishlist.append(wishlist_item)
         session['wishlist'] = wishlist
@@ -223,11 +259,27 @@ def remove_from_wishlist():
     if 'user' not in session:
         return jsonify({"message":"Login first"}), 401
     data = request.json
-    wishlist = session.get('wishlist', [])
-    new_wishlist = [item for item in wishlist if item["id"] != data["med_id"]]
+    # Handle both IDs
+    item_id = data.get("car_id") or data.get("med_id")
+    
+    new_wishlist = [item for item in session.get('wishlist', []) if item["id"] != item_id]
     session['wishlist'] = new_wishlist
     session.modified = True
     return jsonify({"message":"Removed from wishlist", "wishlist": session['wishlist']})
+
+# ------------------- CONTACT (NEW) -------------------
+@app.route("/contact", methods=["POST"])
+def contact():
+    data = request.json
+    # Save message to DB
+    messages.insert_one({
+        "name": data.get('name'),
+        "email": data.get('email'),
+        "subject": data.get('subject'),
+        "message": data.get('message'),
+        "date": datetime.now()
+    })
+    return jsonify({"success": True, "message": "Message sent successfully!"})
 
 # ------------------- ADMIN DASHBOARD -------------------
 @app.route("/dashboard")
@@ -235,31 +287,31 @@ def dashboard():
     if 'admin' not in session:
         return redirect(url_for('login_page'))
 
-    all_medicines = list(medicines.find())
+    all_cars = list(cars.find())
     all_deals = list(deals.find())
     all_banners = list(carousel.find())
     all_brands = list(brands.find())
 
-    for med in all_medicines: med['_id'] = str(med['_id'])
+    for car in all_cars: car['_id'] = str(car['_id'])
     for deal in all_deals: deal['_id'] = str(deal['_id'])
     for b in all_banners: b['_id'] = str(b['_id'])
     for brand in all_brands: brand['_id'] = str(brand['_id'])
 
-    total_medicines = len(all_medicines)
-    low_stock = sum(1 for m in all_medicines if m.get("quantity", 0) < 10 and m.get("quantity", 0) > 0)
-    out_of_stock = sum(1 for m in all_medicines if m.get("quantity", 0) == 0)
-    total_sales_count = sum(m.get("sold", 0) for m in all_medicines)
+    total_cars = len(all_cars)
+    low_stock = sum(1 for m in all_cars if m.get("quantity", 0) < 2 and m.get("quantity", 0) > 0)
+    out_of_stock = sum(1 for m in all_cars if m.get("quantity", 0) == 0)
+    total_sales_count = sum(m.get("sold", 0) for m in all_cars)
     total_users_count = users.count_documents({})
     total_revenue = sum(order.get("total", 0) for order in orders.find())
 
     return render_template(
         "dashboard.html",
         admin=session['admin'],
-        medicines=all_medicines,
+        cars=all_cars,             
         deals=all_deals,
         banners=all_banners,
         brands=all_brands, 
-        total_medicines=total_medicines,
+        total_cars=total_cars,     
         low_stock=low_stock,
         out_of_stock=out_of_stock,
         total_sales=total_sales_count,
@@ -283,15 +335,15 @@ def dashboard_data():
         sales_over_time["dates"].append(day.strftime("%d %b"))
         sales_over_time["amounts"].append(total_amount)
 
-    top_meds_cursor = medicines.find().sort("sold", -1).limit(5)
-    top_meds = {"names": [], "sold": []}
-    for med in top_meds_cursor:
-        top_meds["names"].append(med["name"])
-        top_meds["sold"].append(med.get("sold",0))
+    top_cars_cursor = cars.find().sort("sold", -1).limit(5)
+    top_cars = {"names": [], "sold": []}
+    for car in top_cars_cursor:
+        top_cars["names"].append(car["name"])
+        top_cars["sold"].append(car.get("sold", 0))
 
-    in_stock = medicines.count_documents({"quantity": {"$gte": 10}})
-    low_stock_count = medicines.count_documents({"quantity": {"$gt": 0, "$lt": 10}})
-    out_of_stock_count = medicines.count_documents({"quantity": 0})
+    in_stock = cars.count_documents({"quantity": {"$gte": 2}})
+    low_stock_count = cars.count_documents({"quantity": {"$gt": 0, "$lt": 2}})
+    out_of_stock_count = cars.count_documents({"quantity": 0})
     stock_status = {"in_stock": in_stock, "low_stock": low_stock_count, "out_of_stock": out_of_stock_count}
 
     top_users_pipeline = [
@@ -314,7 +366,7 @@ def dashboard_data():
 
     return jsonify({
         "sales_over_time": sales_over_time,
-        "top_medicines": top_meds,
+        "top_cars": top_cars,       
         "stock_status": stock_status,
         "top_users": top_users_list
     })
@@ -324,27 +376,21 @@ def add_banner():
     if 'admin' not in session:
         return jsonify({"message":"Unauthorized"}), 401
     data = request.json
-    try:
-        carousel.insert_one({
-            "title": data.get('title', 'New Offer'),
-            "description": data.get('description', ''),
-            "image": data.get('image', 'https://via.placeholder.com/800x400'),
-            "link": data.get('link', '/shop')
-        })
-        return jsonify({"message":"Banner added successfully"})
-    except Exception as e:
-        return jsonify({"message": str(e)}), 500
+    carousel.insert_one({
+        "title": data.get('title', 'New Offer'),
+        "description": data.get('description', ''),
+        "image": data.get('image', 'https://via.placeholder.com/800x400'),
+        "link": data.get('link', '/cars')
+    })
+    return jsonify({"message":"Banner added successfully"})
 
 @app.route("/admin/delete_banner", methods=["POST"])
 def delete_banner():
     if 'admin' not in session:
         return jsonify({"message":"Unauthorized"}), 401
     data = request.json
-    try:
-        carousel.delete_one({"_id": ObjectId(data['id'])})
-        return jsonify({"message":"Banner deleted successfully"})
-    except Exception as e:
-        return jsonify({"message": f"Error: {str(e)}"}, 500)
+    carousel.delete_one({"_id": ObjectId(data['id'])})
+    return jsonify({"message":"Banner deleted successfully"})
 
 @app.route("/admin/add_deal", methods=["POST"])
 def add_deal():
@@ -365,54 +411,61 @@ def delete_deal():
     if 'admin' not in session:
         return jsonify({"message":"Unauthorized"}), 401
     data = request.json
-    try:
-        deals.delete_one({"_id": ObjectId(data['id'])})
-        return jsonify({"message":"Deal deleted successfully"})
-    except Exception as e:
-        return jsonify({"message": f"Error: {str(e)}"}, 500)
+    deals.delete_one({"_id": ObjectId(data['id'])})
+    return jsonify({"message":"Deal deleted successfully"})
 
-@app.route("/admin/add_medicine", methods=["POST"])
-def add_medicine():
+@app.route("/admin/add_car", methods=["POST"]) 
+def add_car():
     if 'admin' not in session:
         return jsonify({"message":"Unauthorized"}), 401
     data = request.json
     try:
-        medicines.insert_one({
+        cars.insert_one({
             "name": data['name'],
-            "category": data.get('category', "General"),
+            "category": data.get('category', "Sedan"),
+            "brand": data.get('brand', "Unknown"),
             "price": float(data['price']),
             "quantity": int(data['quantity']),
+            "mileage": data.get('mileage', 0),
+            "transmission": data.get('transmission', "Automatic"),
+            "description": data.get('description', "No description available."),
             "sold": 0,
             "image": data.get('image', "/static/images/default.png")
         })
-        return jsonify({"message":"Medicine added successfully"})
+        return jsonify({"message":"Car added successfully"})
     except Exception as e:
         return jsonify({"message": str(e)}), 500
 
-@app.route("/admin/delete_medicine", methods=["POST"])
-def delete_medicine():
+@app.route("/admin/delete_car", methods=["POST"]) 
+def delete_car():
     if 'admin' not in session:
         return jsonify({"message":"Unauthorized"}), 401
     data = request.json
-    medicines.delete_one({"_id": ObjectId(data['id'])})
-    return jsonify({"message":"Medicine deleted successfully"})
+    cars.delete_one({"_id": ObjectId(data['id'])}) 
+    return jsonify({"message":"Car deleted successfully"})
 
-@app.route("/admin/edit_medicine", methods=["POST"])
-def edit_medicine():
+@app.route("/admin/edit_car", methods=["POST"]) 
+def edit_car():
     if 'admin' not in session:
         return jsonify({"message":"Unauthorized"}), 401
     data = request.json
-    medicines.update_one(
+    update_data = {
+        "name": data['name'],
+        "category": data.get('category', "Sedan"),
+        "brand": data.get('brand', "Unknown"),
+        "price": float(data['price']),
+        "quantity": int(data['quantity']),
+        "image": data.get('image', "/static/images/default.png")
+    }
+    if 'mileage' in data: update_data['mileage'] = data['mileage']
+    if 'transmission' in data: update_data['transmission'] = data['transmission']
+    if 'description' in data: update_data['description'] = data['description']
+
+    cars.update_one(
         {"_id": ObjectId(data['id'])},
-        {"$set": {
-            "name": data['name'],
-            "category": data.get('category', "General"),
-            "price": float(data['price']),
-            "quantity": int(data['quantity']),
-            "image": data.get('image', "/static/images/default.png")
-        }}
+        {"$set": update_data}
     )
-    return jsonify({"message":"Medicine updated successfully"})
+    return jsonify({"message":"Car updated successfully"})
 
 @app.route("/admin/add_brand", methods=["POST"])
 def add_brand():
@@ -437,15 +490,16 @@ def delete_brand():
         brands.delete_one({"_id": ObjectId(data['id'])})
         return jsonify({"message":"Brand deleted successfully"})
     except Exception as e:
-        return jsonify({"message": f"Error: {str(e)}"}, 500)
+        return jsonify({"message": f"Error: {str(e)}"}), 500
 
 @app.route("/checkout")
 def checkout():
-    if 'user' not in session: return redirect(url_for('login_page'))
-    
+    if 'user' not in session: 
+        return redirect(url_for('login_page'))
     raw_cart = session.get('cart', [])
     user = session['user']
-    if not raw_cart: return redirect(url_for('user_home'))
+    if not raw_cart: 
+        return redirect(url_for('user_home'))
     
     active_deals = list(deals.find())
     processed_cart = []
@@ -461,7 +515,8 @@ def checkout():
                 try:
                     item_discount_percent = float(discount_str)
                     applied_deal = deal
-                except: pass
+                except: 
+                    pass
         
         original_price = float(item['price'])
         if item_discount_percent > 0:
@@ -482,36 +537,40 @@ def checkout():
 
 @app.route("/complete_payment", methods=["POST"])
 def complete_payment():
-    if 'user' not in session: return jsonify({"message":"Login first"}), 401
+    if 'user' not in session: 
+        return jsonify({"message":"Login first"}), 401
     data = request.json
     raw_cart = session.get('cart', [])
-    if not raw_cart: return jsonify({"message":"Cart is empty"}), 400
+    if not raw_cart: 
+        return jsonify({"message":"Cart is empty"}), 400
     
     active_deals = list(deals.find())
     total_amount = 0.0
     
-    # Calculate total
     for item in raw_cart:
         price = float(item['price'])
         discount = 0
         for deal in active_deals:
             if deal.get('category') == item.get('category') or deal.get('category') == 'All':
-                try: discount = float(deal.get('discount', '0%').replace('%', ''))
-                except: pass
+                try: 
+                    discount = float(deal.get('discount', '0%').replace('%', ''))
+                except: 
+                    pass
                 break
         final = price * (1 - (discount/100))
         total_amount += final
 
-    # UPDATE STOCK AND SALES COUNT
     for item in raw_cart:
-        medicines.update_one(
+        cars.update_one(
             {"_id": ObjectId(item['id'])}, 
-            {"$inc": {"sold": 1, "quantity": -1}}  # <--- FIXED: Added "quantity": -1
+            {"$inc": {"sold": 1, "quantity": -1}}
         )
     
     order = {
-        "user_email": session['user']['email'], "user_name": session['user']['name'],
-        "cart": raw_cart, "total": round(total_amount, 2),
+        "user_email": session['user']['email'], 
+        "user_name": session['user']['name'],
+        "cart": raw_cart, 
+        "total": round(total_amount, 2),
         "payment_info": {"card_last4": data.get("cardNumber", "")[-4:], "method": "Card"},
         "date": datetime.now()
     }
@@ -522,29 +581,35 @@ def complete_payment():
 
 @app.route("/receipt/<order_id>")
 def receipt(order_id):
-    if 'user' not in session: return redirect(url_for('login_page'))
+    if 'user' not in session: 
+        return redirect(url_for('login_page'))
     order = orders.find_one({"_id": ObjectId(order_id)})
-    if not order or order["user_email"] != session['user']['email']: return "Order not found", 404
+    if not order or order["user_email"] != session['user']['email']: 
+        return "Order not found", 404
     order['_id'] = str(order['_id'])
     all_orders = list(orders.find({"user_email": session['user']['email']}).sort("date", -1))
-    for o in all_orders: o['_id'] = str(o['_id'])
+    for o in all_orders: 
+        o['_id'] = str(o['_id'])
     return render_template("receipt.html", order=order, all_orders=all_orders)
 
 @app.route("/user/receipts")
 def user_receipts():
-    if 'user' not in session: return redirect(url_for('login_page'))
+    if 'user' not in session: 
+        return redirect(url_for('login_page'))
     all_orders = list(orders.find({"user_email": session['user']['email']}).sort("date", -1))
-    for o in all_orders: o['_id'] = str(o['_id'])
+    for o in all_orders: 
+        o['_id'] = str(o['_id'])
     return render_template("user_receipts.html", all_orders=all_orders, user=session['user'])
 
 @app.route("/user/update_profile", methods=["POST"])
 def update_profile():
-    if 'user' not in session: return jsonify({"success":False, "message":"Login first"}), 401
+    if 'user' not in session: 
+        return jsonify({"success": False, "message": "Login first"}), 401
     data = request.json
     users.update_one({"email": session['user']['email']}, {"$set": {"owner_name": data['name'], "phone": data['phone']}})
     session['user']['name'] = data['name']
     session.modified = True
-    return jsonify({"success": True, "message":"Profile updated"})
+    return jsonify({"success": True, "message": "Profile updated"})
 
 @app.route("/logout")
 def logout():

@@ -2,19 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Receipt - PharmaCare</title>
+<title>Receipt - CrownCars</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
     :root {
-        --primary: #0f766e;
-        --primary-light: #14b8a6;
-        --bg-body: #f0fdfa;
+        /* AUTOMOTIVE THEME COLORS */
+        --primary: #172554;       /* Midnight Blue */
+        --primary-light: #3b82f6; /* Electric Blue */
+        --bg-body: #f8fafc;       /* Light Grey */
         --bg-card: #ffffff;
-        --text-main: #1e293b;
+        --text-main: #0f172a;
         --text-muted: #64748b;
         --border: #e2e8f0;
-        --success: #10b981;
+        --success: #172554;       /* Emerald Green */
         --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         --radius: 16px;
     }
@@ -72,14 +73,14 @@
         padding: 15px 0; border-bottom: 1px dashed var(--border);
     }
     .item-left { display:flex; align-items:center; gap:15px; }
-    .item-img { width:50px; height:50px; border-radius:8px; object-fit:contain; background:#f8fafc; }
+    .item-img { width:60px; height:40px; border-radius:6px; object-fit:cover; background:#f1f5f9; } /* Landscape Car Image */
     .item-name { font-weight:600; font-size:0.95rem; }
     .item-price { font-weight:700; color:var(--primary); }
 
     /* Totals */
     .totals-area { background:var(--bg-body); padding:20px; border-radius:12px; }
     .total-row { display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.95rem; }
-    .final-total { display:flex; justify-content:space-between; margin-top:15px; padding-top:15px; border-top:2px solid var(--border); font-size:1.5rem; font-weight:700; color:var(--primary); }
+    .final-total { display:flex; justify-content:space-between; margin-top:15px; padding-top:15px; border-top: 2px solid var(--border); font-size: 1.5rem; font-weight: 700; color: var(--primary); }
 
     /* Action Button */
     .action-area { text-align:center; margin-top:40px; }
@@ -87,15 +88,16 @@
         background: linear-gradient(90deg, var(--primary), var(--primary-light));
         color: #fff; padding: 12px 40px; border: none; border-radius: 30px;
         font-size: 1.1rem; font-weight: 600; cursor: pointer;
-        box-shadow: 0 4px 15px rgba(15, 118, 110, 0.3);
+        box-shadow: 0 4px 15px rgba(23, 37, 84, 0.3);
         transition: 0.3s; text-decoration: none; display: inline-block;
     }
-    .btn-home:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 118, 110, 0.4); }
+    .btn-home:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(23, 37, 84, 0.4); }
 
     /* Mobile */
     @media(max-width:600px) {
         .details-grid { grid-template-columns: 1fr; gap: 15px; }
         .receipt-body { padding: 20px; }
+        .item-img { width: 50px; height: 30px; }
     }
 </style>
 </head>
@@ -103,7 +105,7 @@
 
 <nav>
     <div class="brand" onclick="window.location.href='/home'">
-        <span>💊</span> PharmaCare
+        <span>🚗</span> CrownCars
     </div>
 </nav>
 
@@ -140,7 +142,7 @@
             </div>
 
             <!-- Items List -->
-            <div class="section-title">Order Items</div>
+            <div class="section-title">Vehicle(s) Purchased</div>
             <div class="items-list">
                 {% for item in order.cart %}
                 <div class="item-row">
@@ -160,8 +162,8 @@
                     <span>${{ "%.2f"|format(order.total) }}</span>
                 </div>
                 <div class="total-row" style="color:var(--text-muted); font-size:0.85rem;">
-                    <span>Tax & Shipping</span>
-                    <span>Free</span>
+                    <span>Delivery & Tax</span>
+                    <span>Free (Promo)</span>
                 </div>
                 <div class="final-total">
                     <span>Total Paid</span>
@@ -174,7 +176,7 @@
 
     <!-- Action Button -->
     <div class="action-area">
-        <a href="/home" class="btn-home">Continue Shopping</a>
+        <a href="/home" class="btn-home">Return to Showroom</a>
     </div>
 </div>
 

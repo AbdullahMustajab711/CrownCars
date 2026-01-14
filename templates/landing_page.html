@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>PharmaCare - Online Pharmacy</title>
+<title>CrownCars - Premium Car Showroom</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>    :root {
-        --primary: #0f766e;
-        --primary-light: #14b8a6;
-        --primary-dark: #0d5e56;
-        --secondary: #ccfbf1;
-        --accent: #f59e0b;
-        --danger: #ef4444;
-        --wishlist: #e11d48;
-        --bg-body: #f0fdfa;
+        /* Updated Color Palette for Automotive Theme */
+        --primary: #172554;       /* Midnight Blue */
+        --primary-light: #3b82f6; /* Electric Blue */
+        --primary-dark: #0f172a;  /* Dark Slate */
+        --secondary: #cbd5e1;     /* Metallic Silver */
+        --accent: #ef4444;        /* Racing Red */
+        --danger: #dc2626;
+        --wishlist: #ec4899;      /* Hot Pink */
+        --bg-body: #f8fafc;       /* Light Slate Background */
         --bg-card: #ffffff;
         --text-main: #1e293b;
         --text-muted: #64748b;
@@ -30,7 +31,7 @@
     nav { 
         display:flex; justify-content:space-between; align-items:center; 
         padding:1rem 2rem; 
-        background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
         color:var(--primary); position:sticky; top:0; z-index:100; 
         box-shadow:var(--shadow-sm); border-bottom: 1px solid rgba(0,0,0,0.05);
     }
@@ -43,13 +44,13 @@
         border:1px solid #e2e8f0; background:#f8fafc; outline:none; 
         transition:0.3s; color:var(--text-main);
     }
-    nav input:focus { background:#fff; border-color:var(--primary); box-shadow:0 0 0 3px rgba(20, 184, 166, 0.2); }
+    nav input:focus { background:#fff; border-color:var(--primary-light); box-shadow:0 0 0 3px rgba(59, 130, 246, 0.2); }
     
     .nav-actions { display:flex; align-items:center; gap:20px; flex-shrink: 0; }
     
     /* Guest/Menu Buttons */
     .nav-btn { cursor:pointer; font-size:20px; color:var(--text-muted); transition:0.3s; position:relative; background:none; border:none; padding: 5px; }
-    .nav-btn:hover { color:var(--primary); transform:translateY(-2px); }
+    .nav-btn:hover { color:var(--primary-light); transform:translateY(-2px); }
     
     .nav-btn-guest {
         padding: 8px 20px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; font-size: 0.9rem;
@@ -58,15 +59,19 @@
     .btn-login { background: var(--primary); color: white; }
     .btn-login:hover { background: var(--primary-dark); }
     .btn-register { border: 1px solid var(--primary); color: var(--primary); background: transparent; }
-    .btn-register:hover { background: var(--secondary); }
+    .btn-register:hover { background: var(--secondary); color: var(--primary-dark); }
 
     .hamburger { display:block; font-size:24px; margin-left:10px; }
 
     /* Hero Section */
     .hero {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        /* Car Image Background */
+        background: linear-gradient(135deg, rgba(23, 37, 84, 0.9) 0%, rgba(59, 130, 246, 0.8) 100%), 
+                    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        background-size: cover;
+        background-position: center;
         padding: 3rem 2rem; margin: 20px 20px 0 20px; border-radius: var(--radius);
-        color: white; position: relative; overflow: hidden; box-shadow: var(--shadow-md);
+        color: white; position: relative; overflow: hidden; box-shadow: var(--shadow-lg);
         z-index: 1;
         display: flex; flex-direction: column; gap: 1rem;
     }
@@ -76,15 +81,16 @@
         background-size: 20px 20px; opacity: 0.5; pointer-events: none;
     }
     .hero-content { position: relative; z-index: 2; max-width: 600px; }
-    .hero h2 { font-size: 2rem; margin-bottom: 0.5rem; }
-    .hero p { opacity: 0.9; font-weight: 300; }
+    .hero h2 { font-size: 2.5rem; margin-bottom: 0.5rem; font-weight: 800; line-height: 1.1; }
+    .hero p { opacity: 0.9; font-weight: 300; font-size: 1.1rem; }
     
     .hero-btn {
         display: inline-block; background: white; color: var(--primary);
         padding: 12px 30px; border-radius: 50px; font-weight: 700; text-decoration: none;
         margin-top: 10px; width: fit-content; transition: 0.3s;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     }
-    .hero-btn:hover { transform: scale(1.05); background: var(--secondary); }
+    .hero-btn:hover { transform: scale(1.05); background: var(--primary-light); color: white; }
 
     /* Container */
     .container { max-width:1300px; margin:0 auto; padding:20px; }
@@ -92,7 +98,7 @@
     /* Filter Bar */
     .filters-container {
         position: sticky; top: 85px; z-index: 90; margin-bottom: 20px;
-        background: rgba(255,255,255,0.8); backdrop-filter: blur(8px);
+        background: rgba(255,255,255,0.9); backdrop-filter: blur(8px);
         padding: 15px; border-radius: var(--radius); border: 1px solid rgba(0,0,0,0.05);
         box-shadow: var(--shadow-sm); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
     }
@@ -105,19 +111,19 @@
         color:var(--text-muted); transition:all 0.2s ease; white-space: nowrap;
     }
     .filter-btn:hover { border-color:var(--primary-light); color:var(--primary); }
-    .filter-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); box-shadow:0 2px 5px rgba(15, 118, 110, 0.3); }
+    .filter-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); box-shadow:0 2px 5px rgba(23, 37, 84, 0.3); }
 
     /* Grid */
-    .medicine-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:30px; margin-top:10px; }
+    .product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:30px; margin-top:10px; }
 
-    /* Medicine Card */
-    .medicine-card { 
+    /* Product Card (Generic for Cars) */
+    .product-card { 
         background:var(--bg-card); border-radius:16px; padding:20px; 
         box-shadow:var(--shadow-sm); transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
         display:flex; flex-direction:column; align-items:center; text-align:center;
         position:relative; border:1px solid transparent; overflow: hidden;
     }
-    .medicine-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--secondary); }
+    .product-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--primary-light); }
     
     .card-cat-badge {
         position:absolute; top:15px; left:15px;
@@ -129,7 +135,7 @@
     
     .offer-ribbon {
         position: absolute; top: 15px; right: -35px; 
-        background: #ef4444; color: white;
+        background: var(--accent); color: white;
         padding: 5px 40px; transform: rotate(45deg);
         font-size: 0.8rem; font-weight: 700;
         box-shadow: 0 2px 4px rgba(0,0,0,0.2);
@@ -137,17 +143,18 @@
     }
     
     .img-wrapper {
-        width:140px; height:140px; margin: 20px 0;
+        width:100%; height:180px; margin: 20px 0;
         display:flex; align-items:center; justify-content:center;
-        background: radial-gradient(circle, #f0fdfa 0%, #fff 70%);
-        border-radius:50%;
+        border-radius: 12px;
+        background: radial-gradient(circle, #f1f5f9 0%, #fff 70%);
+        overflow: hidden;
     }
-    .medicine-card img { width:100px; height:100px; object-fit:contain; mix-blend-mode: multiply; }
+    .product-card img { width:100%; height:100%; object-fit:cover; }
     
-    .medicine-card h3 { font-size:1.1rem; margin-bottom:5px; color:var(--text-main); font-weight:600; }
-    .medicine-card .price { font-size:1.25rem; color:var(--primary); font-weight:700; margin-bottom:15px; }
+    .product-card h3 { font-size:1.1rem; margin-bottom:5px; color:var(--text-main); font-weight:700; }
+    .product-card .price { font-size:1.4rem; color:var(--primary); font-weight:800; margin-bottom:15px; }
     .stock-tag { font-size:0.8rem; color:var(--text-muted); margin-bottom:15px; }
-    .stock-tag.low { color:var(--accent); }
+    .stock-tag.low { color:#d97706; }
     .stock-tag.out { color:var(--danger); }
 
     .login-prompt-btn {
@@ -173,7 +180,7 @@
         -ms-overflow-style: none; scrollbar-width: none;
     }
     .top-selling-scroll::-webkit-scrollbar { display: none; }
-    .top-selling-scroll .medicine-card { min-width: 260px; }
+    .top-selling-scroll .product-card { min-width: 280px; }
 
     /* CAROUSEL BANNER SECTION */
     .carousel-section {
@@ -194,13 +201,13 @@
 
     .carousel-slide {
         flex: 0 0 100%; scroll-snap-align: start;
-        position: relative; width: 100%; height: 350px;
+        position: relative; width: 100%; height: 400px;
         overflow: hidden;
     }
     .carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
     .carousel-content {
         position: absolute; bottom: 40px; left: 40px;
-        color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.5);
         max-width: 60%;
     }
     .carousel-content h3 { font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; }
@@ -239,7 +246,7 @@
         border-radius: 50%; 
         object-fit: contain; 
         border: 1px solid #e2e8f0;
-        padding: 10px;
+        padding: 15px;
         background: #fff;
         margin-bottom: 10px;
         box-shadow: var(--shadow-sm);
@@ -267,17 +274,17 @@
     .section-header h3 { font-size: 1.5rem; color: var(--primary); font-weight: 700; }
     .bottom-deals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
     .deal-card-large {
-        border: 2px dashed var(--accent); background: #ffedd5;
+        border: 2px dashed #d97706; background: #ffedd5;
         padding: 20px; border-radius: var(--radius);
         display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
         transition: 0.3s;
     }
     .deal-card-large:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .deal-tag-large { background: var(--accent); color: #fff; font-weight: 800; padding: 5px 15px; border-radius: 20px; font-size: 1.1rem; margin-bottom: 10px; }
+    .deal-tag-large { background: #d97706; color: #fff; font-weight: 800; padding: 5px 15px; border-radius: 20px; font-size: 1.1rem; margin-bottom: 10px; }
     .deal-title-large { font-weight: 700; color: #9a3412; font-size: 1.2rem; margin-bottom: 5px; }
     .deal-code-large { font-size: 0.9rem; color: #c2410c; font-weight: 600; background: #fff; padding: 5px 10px; border-radius: 8px; margin-top: 10px; }
 
-    /* FOOTER - MATCHING USER PAGE */
+    /* FOOTER */
     footer {
         background: var(--primary-dark);
         color: white;
@@ -319,7 +326,7 @@
     /* MODAL */
     #contactModal { 
         display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
-        background:rgba(15, 118, 110, 0.4); backdrop-filter:blur(5px);
+        background:rgba(15, 23, 42, 0.4); backdrop-filter:blur(5px);
         z-index:400; justify-content:center; align-items:center; 
     }
     
@@ -395,14 +402,14 @@
         nav input { padding: 10px 15px; font-size: 14px; }
         
         /* Hero */
-        .hero { padding: 2rem 1rem; text-align: center; }
+        .hero { padding: 2rem 1rem; text-align: center; background-position: center; }
         .hero-content { align-items: center; display: flex; flex-direction: column; width: 100%; }
         .hero h2 { font-size: 1.5rem; }
         .hero-btn { width: 100%; text-align: center; }
 
         /* Filters */
         .filters-container {
-            position: relative; /* Non-sticky on mobile */
+            position: relative; 
             top: 0;
             flex-direction: column;
             align-items: stretch;
@@ -417,7 +424,7 @@
         .filter-label { margin-bottom: 5px; display: block; }
         .filter-group {
             display: flex;
-            overflow-x: auto; /* Horizontal scroll */
+            overflow-x: auto; 
             flex-wrap: nowrap;
             padding-bottom: 5px;
             -ms-overflow-style: none;
@@ -428,26 +435,25 @@
         .filter-btn { font-size: 0.8rem; padding: 6px 12px; flex-shrink: 0; }
 
         /* Grid */
-        .medicine-grid { 
-            grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
-            gap: 15px; 
+        .product-grid { 
+            grid-template-columns: 1fr; 
+            gap: 20px; 
         }
         
         /* Product Card */
-        .medicine-card { padding: 12px; }
-        .img-wrapper { width: 70px; height: 70px; margin: 10px 0; }
-        .medicine-card img { width: 50px; height: 50px; }
-        .medicine-card h3 { font-size: 0.9rem; line-height: 1.2; margin-bottom: 2px; }
-        .medicine-card .price { font-size: 1rem; margin-bottom: 8px; }
-        .stock-tag { font-size: 0.7rem; margin-bottom: 8px; }
-        .login-prompt-btn { padding: 8px; font-size: 0.8rem; }
-        .card-cat-badge, .offer-ribbon { transform: scale(0.8); }
+        .product-card { padding: 15px; }
+        .img-wrapper { height: 200px; margin: 10px 0; }
+        .product-card h3 { font-size: 1rem; }
+        .product-card .price { font-size: 1.2rem; margin-bottom: 10px; }
+        .stock-tag { font-size: 0.75rem; margin-bottom: 10px; }
+        .login-prompt-btn { padding: 10px; font-size: 0.9rem; }
+        .card-cat-badge, .offer-ribbon { transform: scale(0.9); }
         .card-cat-badge { top: 10px; left: 10px; }
         .offer-ribbon { top: 10px; right: -35px; }
         
         /* Top Selling Scroll */
         .top-selling-scroll { gap: 15px; padding: 10px 0 20px 20px; margin-left: -20px; width: 100vw; }
-        .top-selling-scroll .medicine-card { min-width: 160px; flex-shrink: 0; }
+        .top-selling-scroll .product-card { min-width: 260px; flex-shrink: 0; }
 
         /* Carousel */
         .carousel-slide { height: 250px; }
@@ -475,12 +481,12 @@
 <!-- Navbar -->
 <nav>    
     <div class="brand" onclick="window.location.href='/'">
-        <span style="font-size:28px;">💊</span>
-        <h1>PharmaCare</h1>
+        <span style="font-size:28px;">🚗</span>
+        <h1>Crown Cars</h1>
     </div>
     
     <div class="nav-center">
-        <input type="text" placeholder="Search medicines, categories..." id="searchInput">
+        <input type="text" placeholder="Search cars, brands..." id="searchInput">
     </div>
 
     <div class="nav-actions">
@@ -495,9 +501,9 @@
 <!-- Hero Section -->
 <div class="hero">
     <div class="hero-content">
-        <h2>Welcome to PharmaCare</h2>
-        <p>Your health is our priority. Browse our wide range of medicines and health products. Please login to purchase.</p>
-        <a href="/login" class="hero-btn">Login Now ➔</a>
+        <h2>Find Your Dream Car</h2>
+        <p>Explore our premium collection of vehicles. From luxury sedans to powerful SUVs. Please login to purchase or book a test drive.</p>
+        <a href="/login" class="hero-btn">Browse Inventory ➔</a>
     </div>
 </div>
 
@@ -505,55 +511,53 @@
     <!-- Filters -->
     <div class="filters-container">
         <div class="filter-group">
-            <span class="filter-label">Category:</span>
+            <span class="filter-label">Body Type:</span>
             <button class="filter-btn active" onclick="filterCategory('All', event)">All</button>
-            <button class="filter-btn" onclick="filterCategory('Pain Relief', event)">Pain Relief</button>
-            <button class="filter-btn" onclick="filterCategory('Antibiotics', event)">Antibiotics</button>
-            <button class="filter-btn" onclick="filterCategory('Vitamins', event)">Vitamins</button>
-            <button class="filter-btn" onclick="filterCategory('Skin Care', event)">Skin Care</button>
-            <button class="filter-btn" onclick="filterCategory('Supplements', event)">Supplements</button>
-            <button class="filter-btn" onclick="filterCategory('First Aid', event)">First Aid</button>
-            <button class="filter-btn" onclick="filterCategory('Baby Care', event)">Baby Care</button>
-            <button class="filter-btn" onclick="filterCategory('Personal Care', event)">Personal Care</button>
-            <button class="filter-btn" onclick="filterCategory('Devices', event)">Devices</button>
+            <button class="filter-btn" onclick="filterCategory('SUV', event)">SUV</button>
+            <button class="filter-btn" onclick="filterCategory('Sedan', event)">Sedan</button>
+            <button class="filter-btn" onclick="filterCategory('Sports', event)">Sports</button>
+            <button class="filter-btn" onclick="filterCategory('Electric', event)">Electric</button>
+            <button class="filter-btn" onclick="filterCategory('Truck', event)">Truck</button>
+            <button class="filter-btn" onclick="filterCategory('Coupe', event)">Coupe</button>
         </div>
         <div class="filter-group">
             <span class="filter-label">Price:</span>
             <button class="filter-btn active" onclick="filterPrice('Any', event)">Any</button>
-            <button class="filter-btn" onclick="filterPrice('under10', event)">< $10</button>
-            <button class="filter-btn" onclick="filterPrice('10to50', event)">$10 - $50</button>
-            <button class="filter-btn" onclick="filterPrice('above50', event)">> $50</button>
+            <button class="filter-btn" onclick="filterPrice('under20k', event)">< $20k</button>
+            <button class="filter-btn" onclick="filterPrice('20to50k', event)">$20k - $50k</button>
+            <button class="filter-btn" onclick="filterPrice('above50k', event)">> $50k</button>
         </div>
     </div>
 
     <!-- SPECIAL OFFERS SECTION (Main Grid) -->
-    {% if medicines|length > 0 %}
+    {% if cars|length > 0 %}
     <section class="special-offers-section">
         <div class="section-title">🏷️ Special Offers</div>
-        <div class="medicine-grid" id="dealsGrid">
-            {% for med in medicines %}
-            <div class="medicine-card" data-category="{{ med.category }}" data-price="{{ med.price }}">
+        <div class="product-grid" id="dealsGrid">
+            {% for car in cars %}
+            <div class="product-card" data-category="{{ car.category }}" data-price="{{ car.price }}">
                 
                 <!-- Offer Ribbon -->
                 {% for deal in deals %}
-                {% if deal.category == med.category or deal.category == 'All' %}
+                {% if deal.category == car.category or deal.category == 'All' %}
                 <div class="offer-ribbon">{{ deal.discount }} OFF</div>
                 {% endif %}
                 {% endfor %}
 
-                <span class="card-cat-badge">{{ med.category }}</span>
+                <span class="card-cat-badge">{{ car.category }}</span>
                 <div class="img-wrapper">
-                    <img src="{{ med.image if med.image else 'https://picsum.photos/seed/' + med.name|string + '/200/200.jpg' }}" alt="{{ med.name }}">
+                    <!-- Using picsum with car name seed for random but consistent images -->
+                    <img src="{{ car.image if car.image else 'https://picsum.photos/seed/' + car.name|string + '/400/300' }}" alt="{{ car.name }}">
                 </div>
-                <h3>{{ med.name }}</h3>
-                <p class="price">${{ med.price }}</p>
+                <h3>{{ car.name }}</h3>
+                <p class="price">${{ "{:,.2f}".format(car.price) }}</p>
                 
-                {% if med.quantity > 10 %}
+                {% if car.quantity > 2 %}
                     <p class="stock-tag">In Stock</p>
-                {% elif med.quantity > 0 %}
-                    <p class="stock-tag low">Only {{ med.quantity }} left</p>
+                {% elif car.quantity > 0 %}
+                    <p class="stock-tag low">Only {{ car.quantity }} left</p>
                 {% else %}
-                    <p class="stock-tag out">Out of Stock</p>
+                    <p class="stock-tag out">Sold Out</p>
                 {% endif %}
 
                 <!-- LOGIC REMAINS SAME: Redirects to Login -->
@@ -566,20 +570,20 @@
     </section>
     {% endif %}
 
-    <!-- TOP SELLING SECTION (Structure matches User Page) -->
-    {% if top_medicines|length > 0 %}
+    <!-- TOP SELLING SECTION -->
+    {% if top_cars|length > 0 %}
     <section class="top-selling-section">
-        <div class="section-title">🔥 Top Selling Products</div>
+        <div class="section-title">🔥 Best Selling Models</div>
         <div class="top-selling-scroll">
-            {% for med in top_medicines %}
-            <div class="medicine-card" data-category="{{ med.category }}" data-price="{{ med.price }}">
-                <span class="card-cat-badge" style="background:#fef3c7; color:#b45309;">Top Rated</span>
+            {% for car in top_cars %}
+            <div class="product-card" data-category="{{ car.category }}" data-price="{{ car.price }}">
+                <span class="card-cat-badge" style="background:#e0f2fe; color:#0369a1;">Top Rated</span>
                 <div class="img-wrapper">
-                    <img src="{{ med.image if med.image else 'https://picsum.photos/seed/' + med.name|string + '/200/200.jpg' }}" alt="{{ med.name }}">
+                    <img src="{{ car.image if car.image else 'https://picsum.photos/seed/' + car.name|string + '/400/300' }}" alt="{{ car.name }}">
                 </div>
-                <h3>{{ med.name }}</h3>
-                <p class="price">${{ med.price }}</p>
-                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">{{ med.sold }} Sold</p>
+                <h3>{{ car.name }}</h3>
+                <p class="price">${{ "{:,.2f}".format(car.price) }}</p>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">{{ car.sold }} Sold</p>
                 
                 <button class="login-prompt-btn" onclick="window.location.href='/login'">Login to Buy</button>
             </div>
@@ -588,7 +592,7 @@
     </section>
     {% endif %}
 
-    <!-- CAROUSEL BANNER SECTION (Structure matches User Page) -->
+    <!-- CAROUSEL BANNER SECTION -->
     {% if carousel_banners|length > 0 %}
     <section class="carousel-section">
         <div class="carousel-container" id="homeCarousel">
@@ -598,7 +602,7 @@
                 <div class="carousel-content">
                     <h3>{{ banner.title }}</h3>
                     <p>{{ banner.description }}</p>
-                    <a href="{{ banner.link }}" class="carousel-btn">Shop Now</a>
+                    <a href="{{ banner.link }}" class="carousel-btn">View Offer</a>
                 </div>
             </div>
             {% endfor %}
@@ -606,7 +610,7 @@
     </section>
     {% endif %}
 
-    <!-- BRANDS SECTION (Structure matches User Page) -->
+    <!-- BRANDS SECTION -->
     {% if brands|length > 0 %}
     <section class="brands-section">
         <div class="section-title">🏷️ Shop by Brand</div>
@@ -646,12 +650,12 @@
 </div>
 {% endif %}
 
-<!-- FOOTER (Matches User Page) -->
+<!-- FOOTER -->
 <footer>
     <div class="footer-content">
         <div class="footer-section">
-            <h4>PharmaCare</h4>
-            <p style="color: #cbd5e1; line-height: 1.6;">Your trusted online pharmacy. We provide genuine medicines and healthcare products at your doorstep.</p>
+            <h4>CrownCars</h4>
+            <p style="color: #cbd5e1; line-height: 1.6;">Your trusted automotive partner. We provide premium vehicles and top-tier service at your fingertips.</p>
         </div>
         <div class="footer-section">
             <h4>Quick Links</h4>
@@ -659,31 +663,30 @@
                 <li><a href="/">Home</a></li>
                 <li><a href="/login">Login</a></li>
                 <li><a href="/register">Register</a></li>
-                <li><a href="#">Track Order</a></li>
+                <li><a href="#">Test Drive</a></li>
             </ul>
         </div>
         <div class="footer-section">
             <h4>Categories</h4>
             <ul>
-                <li><a href="/login">Pain Relief</a></li>
-                <li><a href="/login">Antibiotics</a></li>
-                <li><a href="/login">Vitamins</a></li>
-                <li><a href="/login">Skin Care</a></li>
-                <li><a href="/login">Supplements</a></li>
-                <li><a href="/login">Baby Care</a></li>
+                <li><a href="/login">SUVs</a></li>
+                <li><a href="/login">Sedans</a></li>
+                <li><a href="/login">Sports Cars</a></li>
+                <li><a href="/login">Electric</a></li>
+                <li><a href="/login">Trucks</a></li>
             </ul>
         </div>
         <div class="footer-section">
             <h4>Contact</h4>
             <ul>
-                <li>support@pharmacare.com</li>
-                <li>+1 (555) 123-4567</li>
-                <li>123 Health Ave, NY</li>
+                <li>sales@CrownCars.com</li>
+                <li>+1 (555) 987-6543</li>
+                <li>456 Motorway Blvd, CA</li>
             </ul>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>&copy; 2023 PharmaCare. All rights reserved.</p>
+        <p>&copy; 2023 CrownCars. All rights reserved.</p>
     </div>
 </footer>
 
@@ -702,18 +705,18 @@
         <span class="close-modal" onclick="closeContactModal()" style="z-index: 10; color: white; right: 20px;">✖</span>
         <div class="contact-left">
             <h3>Get in touch</h3>
-            <p>We'd love to hear from you. Our team is ready to answer all your questions.</p>
+            <p>Interested in a specific vehicle? Our team is ready to answer all your automotive questions.</p>
             <div class="contact-info-item">
                 <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                <span>support@pharmacare.com</span>
+                <span>sales@autohub.com</span>
             </div>
             <div class="contact-info-item">
                 <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                <span>+1 (555) 123-4567</span>
+                <span>+1 (555) 987-6543</span>
             </div>
             <div class="contact-info-item">
                 <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5-2.5 2.5 2.5-1.12 2.5-2.5-1.12 2.5-2.5-1.12 2.5-2.5z"/></svg>
-                <span>123 Health Ave, NY</span>
+                <span>456 Motorway Blvd, CA</span>
             </div>
         </div>
         <div class="contact-right">
@@ -731,8 +734,8 @@
                 <label>Subject</label>
                 <select id="contactSubject" style="cursor:pointer;">
                     <option value="General Inquiry">General Inquiry</option>
-                    <option value="Order Support">Order Support</option>
-                    <option value="Feedback">Feedback</option>
+                    <option value="Test Drive">Book Test Drive</option>
+                    <option value="Financing">Financing Options</option>
                 </select>
             </div>
             <div class="form-group">
@@ -776,15 +779,14 @@ function sendMessage() {
     });
 }
 
-// ---------------- FILTER LOGIC (Copied from User Page for consistency) ----------------
-// Global state for filters
+// ---------------- FILTER LOGIC (Updated for Car Pricing) ----------------
 let currentCategory = 'All';
 let currentPrice = 'Any';
 
 document.getElementById('searchInput').addEventListener('input', function(e) {
     const term = e.target.value.toLowerCase();
     // Search applies to ALL grids (Main Grid + Top Selling)
-    document.querySelectorAll('.medicine-card').forEach(card => {
+    document.querySelectorAll('.product-card').forEach(card => {
         const name = card.querySelector('h3').innerText.toLowerCase();
         const category = card.getAttribute('data-category');
         if(name.includes(term) || category.includes(term)) { card.style.display = 'flex'; } else { card.style.display = 'none'; }
@@ -793,14 +795,14 @@ document.getElementById('searchInput').addEventListener('input', function(e) {
 
 function filterCategory(category, event){ 
     currentCategory = category;
-    document.querySelectorAll('.filters-container .filter-btn').forEach(btn => { if(btn.textContent.includes('$')) return; btn.classList.remove('active'); });
+    document.querySelectorAll('.filters-container .filter-btn').forEach(btn => { if(btn.textContent.includes('$') || btn.textContent.includes('k')) return; btn.classList.remove('active'); });
     event.target.classList.add('active'); 
     applyFilters();
 }
 
 function filterPrice(priceRange, event){
     currentPrice = priceRange;
-    document.querySelectorAll('.filters-container .filter-btn').forEach(btn => { if(!btn.textContent.includes('$')) return; btn.classList.remove('active'); });
+    document.querySelectorAll('.filters-container .filter-btn').forEach(btn => { if(!btn.textContent.includes('$') && !btn.textContent.includes('k')) return; btn.classList.remove('active'); });
     event.target.classList.add('active'); 
     applyFilters();
 }
@@ -811,7 +813,7 @@ function applyFilters(){
     // NOTE: Category and Price filters ONLY apply to the Main Grid (#dealsGrid)
     // Search applies to everything.
     
-    const mainGridCards = document.querySelectorAll('#dealsGrid .medicine-card');
+    const mainGridCards = document.querySelectorAll('#dealsGrid .product-card');
     
     mainGridCards.forEach(card=>{
         const name = card.querySelector('h3').innerText.toLowerCase();
@@ -820,9 +822,9 @@ function applyFilters(){
         
         let matchCat = currentCategory==='All' || category===currentCategory;
         let matchPrice = true;
-        if(currentPrice === 'under10'){ matchPrice = price<10; }
-        else if(currentPrice === '10to50'){ matchPrice = price>=10 && price<=50; }
-        else if(currentPrice === 'above50'){ matchPrice = price>50; }
+        if(currentPrice === 'under20k'){ matchPrice = price < 20000; }
+        else if(currentPrice === '20to50k'){ matchPrice = price >= 20000 && price <= 50000; }
+        else if(currentPrice === 'above50k'){ matchPrice = price > 50000; }
         
         // Always check search text
         const matchSearch = name.includes(searchText) || category.includes(searchText);
